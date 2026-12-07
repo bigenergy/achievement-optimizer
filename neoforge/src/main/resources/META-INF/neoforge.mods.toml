@@ -11,7 +11,7 @@ authors = "Big_Energy"
 description = '''
 Performance optimizer for Achievements
 '''
-#logoFile = ""
+logoFile = "achiopt/icon.png"
 
 [[dependencies.achiopt]]
 modId = "neoforge"
