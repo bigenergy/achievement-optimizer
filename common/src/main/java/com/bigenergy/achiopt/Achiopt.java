@@ -1,7 +1,9 @@
 package com.bigenergy.achiopt;
 
+import com.bigenergy.achiopt.command.AchiOptCommand;
 import com.bigenergy.achiopt.config.AchiOptConfig;
 import com.mojang.logging.LogUtils;
+import dev.architectury.event.events.common.CommandRegistrationEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 import org.slf4j.Logger;
@@ -19,7 +21,11 @@ public final class Achiopt {
         CONFIG_SPEC = pair.getRight();
     }
 
+    private Achiopt() {
+    }
+
     public static void init() {
-        LOGGER.info("Enabling Achievement Optimizer");
+        LOGGER.info("[AchiOpt] Indexed advancement triggers enabled");
+        CommandRegistrationEvent.EVENT.register((dispatcher, registry, selection) -> AchiOptCommand.register(dispatcher));
     }
 }

@@ -8,10 +8,11 @@ modId = "achiopt"
 version = "${version}"
 displayName = "AchievementOptimizer"
 authors = "Big_Energy"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/achievements-optimizer"
 description = '''
-Performance optimizer for Achievements
+Server-side advancement optimizer. Inventory and recipe triggers only test the criteria that can match, loot contexts are built on demand and unchanged progress is not re-saved. Grants exactly the same advancements as vanilla: nothing is skipped or delayed.
 '''
-#logoFile = ""
+logoFile = "achiopt/icon.png"
 
 [[dependencies.achiopt]]
 modId = "neoforge"

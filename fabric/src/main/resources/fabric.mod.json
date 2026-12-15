@@ -3,12 +3,14 @@
   "id": "achiopt",
   "version": "${version}",
   "name": "AchievementOptimizer",
-  "description": "Performance optimizer for Achievements",
+  "description": "Server-side advancement optimizer. Inventory and recipe triggers only test the criteria that can match, loot contexts are built on demand and unchanged progress is not re-saved. Grants exactly the same advancements as vanilla: nothing is skipped or delayed.",
   "authors": [
     "Big_Energy"
   ],
   "contact": {
-    "homepage": "https://www.curseforge.com/minecraft/mc-mods/achievements-optimizer"
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/achievements-optimizer",
+    "sources": "https://github.com/bigenergy/achievement-optimizer",
+    "issues": "https://github.com/bigenergy/achievement-optimizer/issues"
   },
   "license": "MIT",
   "icon": "assets/achiopt/icon.png",
@@ -31,8 +33,5 @@
     "architectury": ">=20.0.5",
     "fabric-api": "*",
     "forgeconfigapiport": "*"
-  },
-  "suggests": {
-    "another-mod": "*"
   }
 }

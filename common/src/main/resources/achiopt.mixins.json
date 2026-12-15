@@ -7,7 +7,11 @@
   ],
   "mixins": [
     "InventoryChangeTrigger_TriggerInstanceMixin",
-    "InventoryChangeTriggerMixin"
+    "InventoryChangeTriggerMixin",
+    "PlayerAdvancementsMixin",
+    "RecipeUnlockedTriggerMixin",
+    "ServerAdvancementManagerMixin",
+    "SimpleCriterionTriggerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
