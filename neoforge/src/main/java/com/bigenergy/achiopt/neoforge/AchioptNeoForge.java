@@ -8,10 +8,8 @@ import net.neoforged.fml.config.ModConfig;
 
 @Mod(Achiopt.MOD_ID)
 public final class AchioptNeoForge {
-    public AchioptNeoForge(IEventBus eBuss, ModContainer container) {
-        // Run our common setup.
-        new Achiopt();
-        Achiopt.init();
+    public AchioptNeoForge(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, Achiopt.CONFIG_SPEC);
+        Achiopt.init();
     }
 }

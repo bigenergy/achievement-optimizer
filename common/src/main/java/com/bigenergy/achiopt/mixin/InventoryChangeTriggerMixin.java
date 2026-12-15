@@ -1,6 +1,8 @@
 package com.bigenergy.achiopt.mixin;
 
-import com.bigenergy.achiopt.Achiopt;
+import com.bigenergy.achiopt.config.AchiOptConfig;
+import com.bigenergy.achiopt.core.CriteriaDispatcher;
+import com.bigenergy.achiopt.core.IndexedTrigger;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -11,32 +13,19 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Input optimization:
- * - optionally ignore empty stacks (less pointless passes);
- * - process not every tick, but once every N ticks (before calculating full/empty/occupied).
+ * Routes inventory changes through the item index instead of testing every criterion of the player.
+ * Every event is still handled: nothing is skipped, throttled or delayed.
  */
 @Mixin(InventoryChangeTrigger.class)
-public class InventoryChangeTriggerMixin {
+public abstract class InventoryChangeTriggerMixin {
 
-    @Inject(
-            method = "trigger(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/item/ItemStack;)V",
-            at = @At("HEAD"),
-            cancellable = true
-    )
-    private void achiopt$gate(ServerPlayer player, Inventory inv, ItemStack changed, CallbackInfo ci) {
-        // 1) ignore empty stacks
-        if (Achiopt.CONFIG.ignoreEmptyStacks.get() && changed.isEmpty()) {
-            ci.cancel();
+    @Inject(method = "trigger(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/item/ItemStack;)V",
+            at = @At("HEAD"), cancellable = true)
+    private void achiopt$indexedTrigger(ServerPlayer player, Inventory inventory, ItemStack stack, CallbackInfo ci) {
+        if (!AchiOptConfig.indexInventory()) {
             return;
         }
-
-        // 2) skipping ticks BEFORE heavy i/j/k counting
-        int skip = Achiopt.CONFIG.skipTicksAdvancements.get();
-        if (skip > 0) {
-            int now = player.getServer().getTickCount();
-            if ((now % skip) != 0) {
-                ci.cancel();
-            }
-        }
+        ci.cancel();
+        CriteriaDispatcher.inventoryChanged((IndexedTrigger) (Object) this, player, inventory, stack);
     }
 }
